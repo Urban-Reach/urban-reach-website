@@ -35,7 +35,7 @@ export default function ContactPage() {
         align="left"
         eyebrow="Contact & FAQs"
         headline="Talk to a commercial appliance supplier in Austin, TX"
-        lead="Send an equipment schedule, ask a specification question, or open a conversation about an upcoming project. Inquiries reach us directly."
+        lead="Send an equipment schedule for a bid, ask a specification question, or open a conversation about an upcoming project. Inquiries reach us directly."
         primary={{ href: site.phoneHref, label: site.phone, plain: true }}
         secondary={{ href: site.emailHref, label: "Email us", plain: true }}
       />
@@ -117,11 +117,17 @@ export default function ContactPage() {
 
             <div className="lg:col-span-8">
               <Reveal>
-                <div className="rounded-lg border border-rule bg-charcoal-raised p-6 sm:p-10">
-                  <h2 className="font-display text-2xl">Send an inquiry</h2>
-                  <p className="mt-3 leading-relaxed text-bone-dim">
-                    Fields marked with an asterisk are required. Equipment
-                    schedules and plan sheets can be attached directly.
+                <div
+                  id="request-a-bid"
+                  className="scroll-mt-28 rounded-lg border border-rule bg-charcoal-raised p-6 sm:p-10"
+                >
+                  <h2 className="font-display text-2xl">Request a bid</h2>
+                  <p className="mt-3 leading-relaxed text-bone">
+                    Upload your equipment schedule. {site.bid.promise}
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-bone-dim">
+                    No schedule yet? Tell us about the project instead. Fields
+                    marked with an asterisk are required.
                   </p>
                   <div className="mt-8">
                     <ContactForm />

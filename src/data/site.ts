@@ -40,6 +40,18 @@ export const site = {
   },
 
   url: "https://www.urbanreachtx.com",
+
+  /** Bid request: where the button points, and the response promise shown with the form. */
+  bid: {
+    href: "/contact#request-a-bid",
+    label: "Request a bid",
+    promise: "We respond to every equipment schedule within 48 hours.",
+  },
+
+  lineCard: {
+    href: "/urban-reach-line-card.pdf",
+    label: "Download our line card (PDF)",
+  },
 } as const;
 
 export function serviceAreaSentence() {

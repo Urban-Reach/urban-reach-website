@@ -55,8 +55,11 @@ export async function POST(request: Request) {
   } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
     errors.email = "Please enter a valid email address.";
   }
-  if (!message) {
-    errors.message = "Please tell us about the project.";
+  const hasFiles = form
+    .getAll("attachments")
+    .some((f) => f instanceof File && f.size > 0);
+  if (!message && !hasFiles) {
+    errors.message = "Please tell us about the project or attach your equipment schedule.";
   } else if (message.length > 5000) {
     errors.message = "Please keep the message under 5,000 characters.";
   }
@@ -152,7 +155,7 @@ export async function POST(request: Request) {
       </table>
       <div style="padding:16px;background:#f6f5f3;border-radius:6px">
         <div style="color:#666;margin-bottom:8px">Message</div>
-        <div style="white-space:pre-wrap">${escapeHtml(message)}</div>
+        <div style="white-space:pre-wrap">${escapeHtml(message || "(No message. See attached schedule.)")}</div>
       </div>
       ${
         attachments.length
@@ -173,7 +176,7 @@ export async function POST(request: Request) {
     ...rows.map(([label, val]) => `${label}: ${val}`),
     "",
     "Message:",
-    message,
+    message || "(No message. See attached schedule.)",
   ].join("\n");
 
   try {
@@ -182,7 +185,7 @@ export async function POST(request: Request) {
       from,
       to: [to],
       replyTo: email,
-      subject: `Website inquiry — ${name}${company ? ` (${company})` : ""}`,
+      subject: `${attachments.length ? "Bid request" : "Website inquiry"} — ${name}${company ? ` (${company})` : ""}`,
       html,
       text,
       attachments: attachments.length ? attachments : undefined,

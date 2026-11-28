@@ -53,29 +53,48 @@ type PageKey = keyof typeof PAGE_SEO;
 /** Draft pages: reachable by link, but hidden from search and left out of the sitemap. */
 export const DRAFT_PAGES: readonly PageKey[] = ["about", "appliances", "process"];
 
-export function pageMetadata(key: PageKey): Metadata {
-  const page = PAGE_SEO[key];
-  const url = new URL(page.path, site.url).toString();
+export function buildMetadata({
+  path,
+  title,
+  description,
+  draft = false,
+}: {
+  path: string;
+  title: string;
+  description: string;
+  draft?: boolean;
+}): Metadata {
+  const url = new URL(path, site.url).toString();
 
   return {
-    title: page.title,
-    description: page.description,
+    title,
+    description,
     alternates: { canonical: url },
-    ...(DRAFT_PAGES.includes(key) && { robots: { index: false, follow: false } }),
+    ...(draft && { robots: { index: false, follow: false } }),
     openGraph: {
       type: "website",
       url,
       siteName: site.brand,
-      title: page.title,
-      description: page.description,
+      title,
+      description,
       locale: "en_US",
     },
     twitter: {
       card: "summary_large_image",
-      title: page.title,
-      description: page.description,
+      title,
+      description,
     },
   };
+}
+
+export function pageMetadata(key: PageKey): Metadata {
+  const page = PAGE_SEO[key];
+  return buildMetadata({
+    path: page.path,
+    title: page.title,
+    description: page.description,
+    draft: DRAFT_PAGES.includes(key),
+  });
 }
 
 const AREA_TYPE: Partial<Record<(typeof site.serviceArea)[number], "City" | "Place">> = {

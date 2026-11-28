@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { Hero } from "@/components/hero";
+import { CaseStudyGrid, StatBar, Testimonials } from "@/components/proof";
 import { CtaBand, TrustStrip } from "@/components/sections";
 import { JsonLd, PageShell } from "@/components/ui";
 import { site } from "@/data/site";
@@ -22,6 +23,12 @@ export default function HomePage() {
       />
 
       <TrustStrip />
+
+      <StatBar />
+
+      <CaseStudyGrid />
+
+      <Testimonials />
 
       <CtaBand />
     </PageShell>

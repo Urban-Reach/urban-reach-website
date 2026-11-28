@@ -13,6 +13,8 @@ import {
   PageShell,
 } from "@/components/ui";
 import { processSteps, site } from "@/data/site";
+import { DraftBanner, Tbd } from "@/components/proof";
+import { leadTimes, licensing, warranty } from "@/data/policies";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata("process");
@@ -26,6 +28,7 @@ const stepPhotos = [
 export default function ProcessPage() {
   return (
     <PageShell rhythm="process">
+      <DraftBanner note="Lead times, insurance, and warranty details marked TBD need confirming." />
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
@@ -39,7 +42,7 @@ export default function ProcessPage() {
         eyebrow="Process"
         headline="From specification to commercial appliance installation in Austin"
         lead="Urban Reach® manages commercial appliance installation for general contractors and architects in three steps. One point of contact, and no handoff between the people who price the appliances and the people who install them."
-        primary={{ href: "/contact", label: "Start a conversation" }}
+        primary={{ href: site.bid.href, label: site.bid.label }}
         secondary={{ href: "/appliances", label: "See what we supply" }}
       />
 
@@ -124,6 +127,77 @@ export default function ProcessPage() {
                   </p>
                 </div>
               </Reveal>
+            </div>
+          </div>
+        </Container>
+      </Section>
+
+      <Section space="base" tone="charcoal" aria-labelledby="lead-times">
+        <Container>
+          <SectionHeading
+            eyebrow="Lead times"
+            lead="Typical time from approved order to delivery. We confirm exact dates for every unit when we price your schedule."
+          >
+            <span id="lead-times">How long equipment takes</span>
+          </SectionHeading>
+          <dl className="mt-12 divide-y divide-rule border-y border-rule">
+            {leadTimes.map((row) => (
+              <div key={row.category} className="grid gap-2 py-5 sm:grid-cols-12">
+                <dt className="font-display text-lg text-bone sm:col-span-7">{row.category}</dt>
+                <dd className="text-bone-dim sm:col-span-5">
+                  {row.typical ?? <Tbd />}
+                  {row.note && <span className="block text-sm">{row.note}</span>}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </Container>
+      </Section>
+
+      <Section space="tight" tone="walnut" aria-labelledby="licensing">
+        <Container>
+          <div className="grid gap-14 lg:grid-cols-2">
+            <div>
+              <SectionHeading eyebrow="Licensing & insurance">
+                <span id="licensing">Covered on every job site</span>
+              </SectionHeading>
+              <dl className="mt-10 space-y-5">
+                {(
+                  [
+                    ["Licenses", licensing.businessLicenses],
+                    ["General liability", licensing.generalLiability],
+                    ["Workers' compensation", licensing.workersComp],
+                    ["Additional insured", licensing.additionalInsured],
+                    ["Certificate of insurance", licensing.coiTurnaround],
+                  ] as const
+                ).map(([label, value]) => (
+                  <div key={label} className="border-b border-rule pb-4">
+                    <dt className="label-caps text-bone-dim">{label}</dt>
+                    <dd className="mt-2 text-bone">{value ?? <Tbd />}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            <div>
+              <SectionHeading eyebrow="Warranty & punch">
+                <span id="warranty">After installation</span>
+              </SectionHeading>
+              <dl className="mt-10 space-y-5">
+                {(
+                  [
+                    ["Manufacturer warranty", warranty.manufacturer],
+                    ["Installation workmanship", warranty.installationWorkmanship],
+                    ["Punch list response", warranty.punchResponse],
+                    ["Warranty claims", warranty.warrantyClaims],
+                  ] as const
+                ).map(([label, value]) => (
+                  <div key={label} className="border-b border-rule pb-4">
+                    <dt className="label-caps text-bone-dim">{label}</dt>
+                    <dd className="mt-2 text-bone">{value ?? <Tbd />}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </div>
         </Container>

@@ -100,13 +100,37 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <div className="hidden lg:block">
+        <div className="hidden items-center gap-7 lg:flex">
           <a
             href={site.phoneHref}
             className="label-caps-lg link-underline text-bone transition-colors duration-300 hover:text-amber"
           >
             {site.phone}
           </a>
+          <Link
+            href={site.bid.href}
+            className="label-caps rounded-full bg-amber px-5 py-3 text-charcoal transition-colors duration-300 hover:bg-bone"
+          >
+            {site.bid.label}
+          </Link>
+        </div>
+
+        <div className="relative z-10 ml-auto mr-1 flex items-center gap-1 lg:hidden">
+          <a
+            href={site.phoneHref}
+            aria-label={`Call ${site.phone}`}
+            className="flex h-11 w-11 items-center justify-center text-bone transition-colors hover:text-amber"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z" />
+            </svg>
+          </a>
+          <Link
+            href={site.bid.href}
+            className="label-caps whitespace-nowrap rounded-full bg-amber px-3.5 py-2.5 text-charcoal transition-colors hover:bg-bone"
+          >
+            {site.bid.label}
+          </Link>
         </div>
 
         <button

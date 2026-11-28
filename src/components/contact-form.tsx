@@ -125,10 +125,10 @@ export function ContactForm() {
         tabIndex={-1}
         className="rounded-lg border border-amber/40 bg-charcoal p-10 text-center focus:outline-none"
       >
-        <h3 className="font-display text-2xl">Thank you. Your message is in.</h3>
+        <h3 className="font-display text-2xl">Thank you. Your request is in.</h3>
         <p className="mt-4 leading-relaxed text-bone-dim">
-          We have received your inquiry and will follow up at the email address
-          you provided. If it is time-sensitive, call{" "}
+          {site.bid.promise} We will follow up at the email address you
+          provided. If it is time-sensitive, call{" "}
           <a href={site.phoneHref} className="link-underline text-amber">
             {site.phone}
           </a>
@@ -211,24 +211,11 @@ export function ContactForm() {
         </select>
       </Field>
 
-      <Field label="About the project" name="message" required error={errors.message}>
-        <textarea
-          id="message"
-          name="message"
-          rows={6}
-          required
-          aria-invalid={!!errors.message}
-          aria-describedby={errors.message ? "message-error" : undefined}
-          placeholder="Scope, location, timeline, and anything you already know about the appliance package."
-          className={`${inputClass} resize-y`}
-        />
-      </Field>
-
       <Field
-        label="Attachments"
+        label="Equipment schedule & plans"
         name="attachments"
         error={errors.attachments}
-        hint="Appliance schedules, spec sections, or plan sheets. Up to 5 files, 10 MB total."
+        hint="Upload your appliance or equipment schedule, spec sections, or plan sheets. PDF, Excel, CAD, or photos. Up to 5 files, 10 MB total."
       >
         <input
           ref={fileInputRef}
@@ -282,7 +269,7 @@ export function ContactForm() {
             className="flex w-full items-center justify-center gap-2.5 rounded-md border border-dashed border-rule bg-charcoal px-4 py-3.5 text-sm text-bone transition-colors hover:border-amber/60 hover:text-amber focus-visible:border-amber focus-visible:outline-none"
           >
             <span aria-hidden="true" className="text-lg leading-none text-amber">+</span>
-            {files.length === 0 ? "Add files" : "Add another file"}
+            {files.length === 0 ? "Upload your equipment schedule" : "Add another file"}
           </button>
         ) : (
           <p id="attachments" className="text-xs text-bone-dim">
@@ -297,6 +284,25 @@ export function ContactForm() {
         )}
       </Field>
 
+      <Field
+        label="About the project"
+        name="message"
+        required={files.length === 0}
+        error={errors.message}
+        hint={files.length > 0 ? "Optional when a schedule is attached." : undefined}
+      >
+        <textarea
+          id="message"
+          name="message"
+          rows={5}
+          required={files.length === 0}
+          aria-invalid={!!errors.message}
+          aria-describedby={errors.message ? "message-error" : undefined}
+          placeholder="Scope, location, timeline, and anything you already know about the appliance package."
+          className={`${inputClass} resize-y`}
+        />
+      </Field>
+
       {status === "error" && message && (
         <p role="alert" className="rounded-md border border-amber/50 bg-walnut px-4 py-3 text-sm text-bone">
           {message}
@@ -309,7 +315,7 @@ export function ContactForm() {
           disabled={status === "sending"}
           className="label-caps-lg inline-flex items-center justify-center gap-3 rounded-full bg-amber px-8 py-4 text-charcoal transition-all duration-300 hover:bg-bone disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {status === "sending" ? "Sending…" : "Send message"}
+          {status === "sending" ? "Sending…" : files.length > 0 ? "Request a bid" : "Send message"}
           {status !== "sending" && (
             <span aria-hidden="true" className="text-base leading-none">
               →

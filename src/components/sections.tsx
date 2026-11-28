@@ -96,6 +96,17 @@ export function TrustStrip() {
             </p>
           </Reveal>
           <LogoRow marks={brands} variant="vendor" />
+          <Reveal>
+            <p className="mt-10 text-center">
+              <a
+                href={site.lineCard.href}
+                download
+                className="label-caps link-underline text-amber transition-colors hover:text-bone"
+              >
+                {site.lineCard.label}
+              </a>
+            </p>
+          </Reveal>
         </div>
       </Container>
     </Section>
@@ -104,7 +115,7 @@ export function TrustStrip() {
 
 export function CtaBand({
   title = "Have an equipment schedule to price?",
-  body = "Send it to us. We will review the specifications, source against them, and return pricing you can present to a client.",
+  body = `Send it to us. We will review the specifications, source against them, and return pricing you can present to a client. ${site.bid.promise}`,
 }: {
   title?: string;
   body?: string;
@@ -128,7 +139,7 @@ export function CtaBand({
 
           <Reveal delay={140}>
             <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <ButtonLink href="/contact">Contact Urban Reach®</ButtonLink>
+              <ButtonLink href={site.bid.href}>{site.bid.label}</ButtonLink>
               <a
                 href={site.emailHref}
                 className="label-caps-lg link-underline px-2 py-4 text-bone transition-colors hover:text-amber"
