@@ -72,7 +72,7 @@ def main():
     # Header
     lockup = ImageReader(str(ROOT / "public" / "brand" / "urban-reach-lockup.png"))
     lw = 118
-    c.drawImage(lockup, M, H - M - lw * 798 / 1200, width=lw, height=lw * 798 / 1200, mask="auto")
+    c.drawImage(lockup, M, H - M - lw * 798 / 1312, width=lw, height=lw * 798 / 1312, mask="auto")
 
     caps(c, "Line card · 2026", W - M, H - M - 10, right=True)
     c.setFillColor(BONE)

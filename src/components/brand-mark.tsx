@@ -16,7 +16,7 @@ export function BrandMark({
     <img
       src="/brand/urban-reach-lockup-sm.webp"
       alt={decorative ? "" : (alt ?? `${site.name} logo`)}
-      width={360}
+      width={395}
       height={240}
       loading={eager ? "eager" : "lazy"}
       decoding="async"

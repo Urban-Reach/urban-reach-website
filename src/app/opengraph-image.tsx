@@ -32,7 +32,7 @@ export default async function OpenGraphImage() {
           position: "relative",
         }}
       >
-        <img src={logoSrc} alt="" width={470} height={312} />
+        <img src={logoSrc} alt="" width={513} height={312} />
 
         <div
           style={{
