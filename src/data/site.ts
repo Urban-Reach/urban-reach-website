@@ -42,6 +42,11 @@ export const site = {
   url: "https://www.urbanreachtx.com",
 
   /** Bid request: where the button points, and the response promise shown with the form. */
+  /** Urban Reach Portal sign-in: clients track their projects, the team signs in with Google. */
+  portal: {
+    href: process.env.NEXT_PUBLIC_PORTAL_URL ?? "https://portal.urbanreachtx.com",
+    label: "Portal login",
+  },
   bid: {
     href: "/contact#request-a-bid",
     label: "Request a bid",

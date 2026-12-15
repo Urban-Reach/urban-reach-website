@@ -107,6 +107,16 @@ export function SiteHeader() {
           >
             {site.phone}
           </a>
+          <a
+            href={site.portal.href}
+            aria-label={site.portal.label}
+            title={site.portal.label}
+            className="-mx-2 flex h-10 w-10 items-center justify-center rounded-full text-bone transition-colors duration-300 hover:text-amber"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4.5 20a7.5 7.5 0 0 1 15 0" />
+            </svg>
+          </a>
           <Link
             href={site.bid.href}
             className="label-caps rounded-full bg-amber px-5 py-3 text-charcoal transition-colors duration-300 hover:bg-bone"
@@ -123,6 +133,15 @@ export function SiteHeader() {
           >
             <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
               <path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z" />
+            </svg>
+          </a>
+          <a
+            href={site.portal.href}
+            aria-label={site.portal.label}
+            className="flex h-11 w-11 items-center justify-center text-bone transition-colors hover:text-amber"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4.5 20a7.5 7.5 0 0 1 15 0" />
             </svg>
           </a>
           <Link
@@ -197,6 +216,9 @@ export function SiteHeader() {
             </a>
             <a href={site.emailHref} className="text-lg text-amber">
               {site.email}
+            </a>
+            <a href={site.portal.href} className="text-lg text-bone">
+              {site.portal.label}
             </a>
           </div>
         </nav>
