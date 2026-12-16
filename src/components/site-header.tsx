@@ -107,6 +107,12 @@ export function SiteHeader() {
           >
             {site.phone}
           </a>
+          <Link
+            href={site.bid.href}
+            className="label-caps rounded-full bg-amber px-5 py-3 text-charcoal transition-colors duration-300 hover:bg-bone"
+          >
+            {site.bid.label}
+          </Link>
           <a
             href={site.portal.href}
             aria-label={site.portal.label}
@@ -117,12 +123,6 @@ export function SiteHeader() {
               <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4.5 20a7.5 7.5 0 0 1 15 0" />
             </svg>
           </a>
-          <Link
-            href={site.bid.href}
-            className="label-caps rounded-full bg-amber px-5 py-3 text-charcoal transition-colors duration-300 hover:bg-bone"
-          >
-            {site.bid.label}
-          </Link>
         </div>
 
         <div className="relative z-10 ml-auto mr-1 flex items-center gap-1 lg:hidden">
@@ -135,6 +135,12 @@ export function SiteHeader() {
               <path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z" />
             </svg>
           </a>
+          <Link
+            href={site.bid.href}
+            className="label-caps whitespace-nowrap rounded-full bg-amber px-3.5 py-2.5 text-charcoal transition-colors hover:bg-bone"
+          >
+            {site.bid.label}
+          </Link>
           <a
             href={site.portal.href}
             aria-label={site.portal.label}
@@ -144,12 +150,6 @@ export function SiteHeader() {
               <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4.5 20a7.5 7.5 0 0 1 15 0" />
             </svg>
           </a>
-          <Link
-            href={site.bid.href}
-            className="label-caps whitespace-nowrap rounded-full bg-amber px-3.5 py-2.5 text-charcoal transition-colors hover:bg-bone"
-          >
-            {site.bid.label}
-          </Link>
         </div>
 
         <button
