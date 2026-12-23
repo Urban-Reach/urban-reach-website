@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { Hero } from "@/components/hero";
 import { CaseStudyGrid, StatBar, Testimonials } from "@/components/proof";
-import { CtaBand, TrustStrip } from "@/components/sections";
+import { CtaBand, PortalBand, TrustStrip } from "@/components/sections";
 import { JsonLd, PageShell } from "@/components/ui";
 import { site } from "@/data/site";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
@@ -29,6 +29,8 @@ export default function HomePage() {
       <CaseStudyGrid />
 
       <Testimonials />
+
+      <PortalBand />
 
       <CtaBand />
     </PageShell>

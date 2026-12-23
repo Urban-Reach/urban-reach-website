@@ -4,7 +4,7 @@ import { site } from "@/data/site";
 
 export const runtime = "nodejs";
 
-const MAX_TOTAL_ATTACHMENT_BYTES = 10 * 1024 * 1024;
+const MAX_TOTAL_ATTACHMENT_BYTES = 4 * 1024 * 1024;
 const MAX_FILES = 5;
 
 const ALLOWED_EXTENSIONS = [
@@ -86,7 +86,7 @@ export async function POST(request: Request) {
         ok: false,
         errors: {
           attachments:
-            "Attachments total more than 10 MB. Please send larger files by email instead.",
+            "Attachments total more than 4 MB. Please send larger files by email instead.",
         },
       },
       { status: 422 },
@@ -115,12 +115,12 @@ export async function POST(request: Request) {
 
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.CONTACT_FROM;
-  const to = process.env.CONTACT_TO ?? site.email;
+  const to = process.env.CONTACT_TO || site.email;
 
   if (!apiKey || !from) {
     console.error(
       "[contact] Missing RESEND_API_KEY and/or CONTACT_FROM. " +
-        "Set both in the environment before going live; see README.",
+        "Set both in the environment before going live, then redeploy.",
     );
     return NextResponse.json(
       {

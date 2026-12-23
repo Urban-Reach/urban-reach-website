@@ -19,7 +19,7 @@ const inputClass =
 type Status = "idle" | "sending" | "sent" | "error";
 
 const MAX_FILES = 5;
-const MAX_TOTAL_BYTES = 10 * 1024 * 1024;
+const MAX_TOTAL_BYTES = 4 * 1024 * 1024;
 const ACCEPT =
   ".pdf,.doc,.docx,.xls,.xlsx,.csv,.png,.jpg,.jpeg,.webp,.heic,.dwg,.dxf,.rvt,.zip";
 
@@ -52,7 +52,7 @@ export function ContactForm() {
         break;
       }
       if (next.reduce((sum, f) => sum + f.size, 0) + file.size > MAX_TOTAL_BYTES) {
-        skipped = `"${file.name}" would take attachments over 10 MB. Please send larger files by email.`;
+        skipped = `"${file.name}" would take attachments over 4 MB. Please send larger files by email.`;
         continue;
       }
       seen.add(fileKey(file));
@@ -215,7 +215,7 @@ export function ContactForm() {
         label="Equipment schedule & plans"
         name="attachments"
         error={errors.attachments}
-        hint="Upload your appliance or equipment schedule, spec sections, or plan sheets. PDF, Excel, CAD, or photos. Up to 5 files, 10 MB total."
+        hint="Upload your appliance or equipment schedule, spec sections, or plan sheets. PDF, Excel, CAD, or photos. Up to 5 files, 4 MB total."
       >
         <input
           ref={fileInputRef}
@@ -279,7 +279,7 @@ export function ContactForm() {
 
         {files.length > 0 && (
           <p className="mt-2 text-xs text-bone-dim">
-            {files.length} of {MAX_FILES} files, {formatSize(totalBytes)} of 10 MB
+            {files.length} of {MAX_FILES} files, {formatSize(totalBytes)} of 4 MB
           </p>
         )}
       </Field>

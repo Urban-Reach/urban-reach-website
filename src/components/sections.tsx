@@ -153,3 +153,51 @@ export function CtaBand({
     </Section>
   );
 }
+
+/** Homepage band for GCs already working with Urban Reach: points them to the portal. */
+export function PortalBand() {
+  const portal = site.portal.href.replace(/\/$/, "");
+  const items = [
+    "Where every appliance on your job stands, from order to install",
+    "Delivery dates and tracking as they change",
+    "Bids we're pricing for you",
+    "A direct line to Urban Reach®, right in the portal",
+  ];
+  return (
+    <Section tone="walnut" aria-labelledby="gc-portal">
+      <Container>
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <SectionHeading
+            eyebrow="For general contractors"
+            lead="Sign in to the Urban Reach® Portal to follow your projects in real time. Updates show up as soon as we have them, so you don't have to call for a status."
+          >
+            <span id="gc-portal">Are you a GC working with us?</span>
+          </SectionHeading>
+
+          <Reveal delay={140}>
+            <ul className="space-y-4 border-l border-rule pl-6">
+              {items.map((t) => (
+                <li key={t} className="text-lg leading-relaxed text-bone/85">
+                  {t}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
+              <ButtonLink href={portal} external>
+                {site.portal.label}
+              </ButtonLink>
+              <a
+                href={`${portal}/request-access`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="label-caps-lg link-underline px-2 py-4 text-bone transition-colors hover:text-amber"
+              >
+                Request access
+              </a>
+            </div>
+          </Reveal>
+        </div>
+      </Container>
+    </Section>
+  );
+}
