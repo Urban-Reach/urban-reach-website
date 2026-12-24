@@ -36,7 +36,7 @@ export const site = {
 
   social: {
     linkedin: "https://www.linkedin.com/company/urban-reach-tx/",
-    instagram: "https://www.instagram.com/urbanreach_tx/",
+    instagram: "https://www.instagram.com/urbanreachllc/",
   },
 
   url: "https://www.urbanreachtx.com",
